@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CIN.cerely-North-Pole")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aa055f5236b1368500b553bbfe5c01eacd652d35")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2494a845f66ca02c739d11f8fb84fe507b16668f")]
 [assembly: System.Reflection.AssemblyProductAttribute("CIN.cerely-North-Pole")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CIN.cerely-North-Pole")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

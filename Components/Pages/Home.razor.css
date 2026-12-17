@@ -5,7 +5,8 @@
     padding: 28px clamp(20px, 7vw, 108px) 40px;
     box-sizing: border-box;
     color: #fff;
-    background: radial-gradient(#ffffff22 2px, transparent 2.5px) 0 0 / 58px 58px, #172a46;
+    /* Your picture: wwwroot/images/background.png. The first layer darkens it so text stays readable. */
+    background: linear-gradient(#172a4699, #172a4699), url('images/background.png') center / cover no-repeat, #172a46;
     font-family: Nunito, "Segoe UI", sans-serif;
     display: flex;
     flex-direction: column;
@@ -70,5 +71,5 @@ h1 span { color: #fcd34d; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .snow span, .bob, .twinkle, .planet-img { animation: none; }
+    .snow span, .twinkle, .planet-img { animation: none; }
 }

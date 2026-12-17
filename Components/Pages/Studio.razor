@@ -1,9 +1,119 @@
 @page "/studio"
+@rendermode InteractiveServer
 
 <PageTitle>Photo Studio | CIN.cerely</PageTitle>
 
-<div style="padding:40px; text-align:center">
-    <h1>Photo Studio</h1>
-    <p>Step 2 coming soon...</p>
-    <a href="">← Back to Winter Planet</a>
-</div>
+<main class="studio">
+    <header>
+        <a href="">← Winter Planet</a>
+        <h1>@(showLetter ? "Your letter" : "Photo Studio")</h1>
+    </header>
+
+    @if (!showLetter)
+    {
+        <div class="layout">
+            <section class="panel">
+                <h2>1. Pick a character</h2>
+                <div class="picker">
+                    @foreach (var c in Characters)
+                    {
+                        <button type="button" class="@(c == selected ? "on" : "")" @onclick="() => selected = c">
+                            <img src="images/characters/@c.File" alt="@c.Name" />
+                        </button>
+                    }
+                </div>
+
+                <h2>2. Upload their photo</h2>
+                <InputFile OnChange="LoadPhoto" accept="image/png,image/jpeg" />
+                @if (error is not null)
+                {
+                    <p class="error">@error</p>
+                }
+
+                @if (photo is not null)
+                {
+                    <h2>3. Fit the face</h2>
+                    <label>Zoom <input type="range" min="100" max="300" @bind="zoom" @bind:event="oninput" /></label>
+                    <label>Left / right <input type="range" min="-100" max="100" @bind="moveX" @bind:event="oninput" /></label>
+                    <label>Up / down <input type="range" min="-100" max="100" @bind="moveY" @bind:event="oninput" /></label>
+                }
+
+                <h2>4. Write your message</h2>
+                <input type="text" placeholder="To: name" maxlength="40" @bind="to" />
+                <textarea rows="5" placeholder="Your message" maxlength="300" @bind="message"></textarea>
+                <input type="text" placeholder="From: name" maxlength="40" @bind="from" />
+
+                <button type="button" class="primary" disabled="@(photo is null)" @onclick="() => showLetter = true">
+                    Create Letter →
+                </button>
+            </section>
+
+            <section class="preview">
+                @Figure
+            </section>
+        </div>
+    }
+    else
+    {
+        <div class="letter">
+            <div class="sheet">@Figure</div>
+            <div class="sheet words">
+                <p>Dear @(string.IsNullOrWhiteSpace(to) ? "friend" : to),</p>
+                <p class="body">@(string.IsNullOrWhiteSpace(message) ? "Merry Christmas!" : message)</p>
+                <p class="sign">CIN.cerely,<br />@from</p>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="button" @onclick="() => showLetter = false">← Edit</button>
+            <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+    }
+</main>
+
+@code {
+    // Face circle: X and Y are its centre, Size its width, all in % of the picture.
+    private record Character(string Name, string File, double X, double Y, double Size);
+
+    private static readonly Character[] Characters =
+    {
+        new("Santa", "santa.png", 54, 50.8, 43.5),
+        new("Candy cane", "candycane.png", 70.5, 45.8, 60.5),
+        new("Gingerbread", "gingerbread.png", 50.5, 20, 40),
+        new("Reindeer", "reindeer.png", 55, 45.8, 51)
+    };
+
+    private Character selected = Characters[0];
+    private string? photo, error;
+    private int zoom = 100, moveX, moveY;
+    private string to = "", message = "", from = "";
+    private bool showLetter;
+
+    private async Task LoadPhoto(InputFileChangeEventArgs e)
+    {
+        error = null;
+        try
+        {
+            // Shrinks the photo in the browser before it is sent to the server.
+            var small = await e.File.RequestImageFileAsync("image/jpeg", 600, 600);
+            using var memory = new MemoryStream();
+            await small.OpenReadStream(2_000_000).CopyToAsync(memory);
+            photo = $"data:image/jpeg;base64,{Convert.ToBase64String(memory.ToArray())}";
+            zoom = 100;
+            moveX = moveY = 0;
+        }
+        catch (Exception)
+        {
+            error = "That photo couldn't be read. Please try a JPG or PNG.";
+        }
+    }
+
+    private RenderFragment Figure => @<div class="figure">
+        <img class="art" src="images/characters/@selected.File" alt="@selected.Name" />
+        <div class="face" style="@FormattableString.Invariant($"left:{selected.X}%;top:{selected.Y}%;width:{selected.Size}%")">
+            @if (photo is not null)
+            {
+                <img src="@photo" alt="Uploaded face" style="@FormattableString.Invariant($"transform:translate({moveX / 2.0}%,{moveY / 2.0}%) scale({zoom / 100.0})")" />
+            }
+        </div>
+    </div>;
+}

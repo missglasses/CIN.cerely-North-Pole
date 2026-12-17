@@ -1,0 +1,37 @@
+.studio { min-height: 100vh; box-sizing: border-box; padding: 24px; background: linear-gradient(#172a4699, #172a4699), url('images/background.png') center / cover no-repeat, #172a46; color: #fff; }
+header, .layout, .letter, .actions { max-width: 1000px; margin: 0 auto 20px; }
+header a { color: #fcd34d; }
+h2 { font-size: 17px; margin: 18px 0 8px; }
+.layout { display: flex; flex-wrap: wrap; gap: 24px; }
+.panel { flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; }
+.preview { flex: 1 1 320px; display: flex; justify-content: center; align-items: center; background: #ffd398; border-radius: 18px; padding: 24px; }
+.picker { display: flex; gap: 8px; }
+.picker button { width: 72px; height: 84px; padding: 4px; background: #fff; border: 3px solid transparent; border-radius: 12px; cursor: pointer; }
+.picker button.on { border-color: #fcd34d; }
+.picker img { width: 100%; height: 100%; object-fit: contain; }
+label { display: flex; justify-content: space-between; gap: 12px; }
+input[type=text], textarea { padding: 8px 12px; border-radius: 10px; border: 0; }
+button.primary, .actions button { padding: 12px 24px; border-radius: 14px; border: 3px solid #1f1b4d; font-weight: 700; cursor: pointer; }
+button.primary { background: #fcd34d; color: #1f1b4d; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.error { color: #fda4af; }
+
+.figure { position: relative; display: inline-block; max-width: 100%; }
+.art { display: block; max-width: 100%; max-height: 380px; }
+.face { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+
+.letter { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #fff; }
+.sheet { min-height: 500px; padding: 32px; background: #ffd398; display: flex; justify-content: center; align-items: center; }
+.words { flex-direction: column; align-items: stretch; color: #1f1b4d; font-size: 20px; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+.sign { text-align: right; }
+.actions { display: flex; justify-content: center; gap: 12px; }
+
+@media (max-width: 700px) { .letter { grid-template-columns: 1fr; } }
+
+@media print {
+    header, .actions { display: none; }
+    .studio { background: none; padding: 0; min-height: 0; }
+    .letter { grid-template-columns: 1fr 1fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

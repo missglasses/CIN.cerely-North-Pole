@@ -76,5 +76,6 @@ C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\CIN.cerely-North-Pole.pdb
 C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\CIN.cerely-North-Pole.genruntimeconfig.cache
 C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\ref\CIN.cerely-North-Pole.dll
 C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
-C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\t58abgz7kv-ksciz3l31d.gz
-C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\o5sx7v98n5-ksciz3l31d.gz
+C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\scopedcss\Components\Pages\Studio.razor.rz.scp.css
+C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\t58abgz7kv-s4d69ziy7o.gz
+C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\o5sx7v98n5-s4d69ziy7o.gz
