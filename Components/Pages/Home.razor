@@ -1,7 +1,197 @@
-﻿@page "/"
+@page "/"
+@rendermode InteractiveServer
 
-<PageTitle>Home</PageTitle>
+<PageTitle>CIN.cerely | Christmas Edition</PageTitle>
 
-<h1>Hello, world!</h1>
+<HeadContent>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+</HeadContent>
 
-Welcome to your new app.
+<main class="page">
+    <div class="snow" aria-hidden="true">
+        @foreach (var f in Flakes)
+        {
+            <span style="left:@(f.X)%; top:@(f.Y)%; width:@(f.Size)px; height:@(f.Size)px; animation-delay:-@(f.Delay)s"></span>
+        }
+    </div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" fill="#fff" stroke="#1f1b4d" stroke-width="2" />
+                    <path d="M4 7l8 6 8-6" fill="none" stroke="#f43f5e" stroke-width="2" />
+                </svg>
+            </div>
+            <div>
+                <div class="name">CIN<span>.cerely</span> <em>CHRISTMAS EDITION</em></div>
+                <div class="tagline">Signed, sealed, and CIN.cerely yours.</div>
+            </div>
+        </div>
+        <nav class="steps" aria-label="Progress">
+            <span class="step active">1. Winter Planet</span>
+            <span class="arrow">→</span>
+            <a class="step" href="studio">2. Photo Studio</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="intro">
+            <div class="pill">🎄 Holiday Postcard Maker • 2D Storybook Edition</div>
+            <h1>Send Cozy Magic<br />from <span>Frosty Planet</span></h1>
+            <p class="lead">
+                Welcome to <strong>CIN.cerely</strong>! Tap our winter friends standing around the tiny planet
+                to read their notes, then put a loved one's face into a festive 2D character card.
+            </p>
+
+            <div class="chips">
+                @foreach (var friend in Friends)
+                {
+                    <button type="button" class="chip @friend.Key" @onclick="() => Select(friend)">@friend.Icon @friend.Name</button>
+                }
+            </div>
+
+            <a class="cta" href="studio">✉️ Create Letter <span>→</span></a>
+            <p class="hint">Step 1 of 2 • Choose a 2D character frame for your recipient</p>
+        </div>
+
+        <div class="stage">
+            @if (selected is not null)
+            {
+                <div class="note" role="status">
+                    <button type="button" aria-label="Close note" @onclick="() => selected = null">×</button>
+                    <strong>@selected.Icon @selected.Name says:</strong>
+                    <p>@selected.Note</p>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(PlanetImage))
+            {
+                <img class="planet-img" src="@PlanetImage" alt="Festive winter planet" />
+            }
+            else
+            {
+                <svg class="planet" viewBox="0 0 560 560" role="group" aria-label="Winter planet with friends">
+                    <circle class="orbit" cx="290" cy="340" r="250" />
+
+                    <!-- sparkles -->
+                    <path class="twinkle" fill="#fcd34d" d="M43 178l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" />
+                    <path class="twinkle late" fill="#a89a4a" d="M534 164l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" />
+                    <path class="twinkle" fill="#8b8450" d="M66 454l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+                    <circle cx="116" cy="92" r="5" fill="#7dd3fc" />
+                    <circle cx="480" cy="89" r="5" fill="#fda4af" />
+                    <circle cx="517" cy="446" r="4" fill="#fcd34d" />
+
+                    <!-- gingerbread -->
+                    <g class="friend" role="button" tabindex="0" aria-label="Read Gingerbread's note"
+                       @onclick="() => Select(Friends[0])" @onkeydown="e => OnKey(e, Friends[0])">
+                        <g transform="translate(206 120) rotate(-12)">
+                            <path d="M-34 34H34M0 24V70" stroke="#1f1b4d" stroke-width="22" stroke-linecap="round" />
+                            <path d="M-34 34H34M0 24V70" stroke="#b45309" stroke-width="16" stroke-linecap="round" />
+                            <circle r="26" fill="#b45309" stroke="#1f1b4d" stroke-width="3" />
+                            <path d="M-20-12q7-9 13-3t13-3 14 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+                            <circle cx="-9" cy="0" r="3.5" fill="#1f1b4d" />
+                            <circle cx="9" cy="0" r="3.5" fill="#1f1b4d" />
+                            <circle cx="-16" cy="9" r="5" fill="#fb7185" />
+                            <circle cx="16" cy="9" r="5" fill="#fb7185" />
+                            <path d="M-8 10q8 8 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+                        </g>
+                    </g>
+
+                    <!-- reindeer -->
+                    <g class="friend" role="button" tabindex="0" aria-label="Read Reindeer's note"
+                       @onclick="() => Select(Friends[2])" @onkeydown="e => OnKey(e, Friends[2])">
+                        <g transform="translate(382 142) rotate(12)">
+                            <path d="M-12-20l-8-26m4 12l-14-6M12-20l8-26m-4 12l14-6" fill="none" stroke="#1f1b4d" stroke-width="5" stroke-linecap="round" />
+                            <ellipse cx="-26" cy="-8" rx="12" ry="7" fill="#b45309" stroke="#1f1b4d" stroke-width="3" />
+                            <ellipse cx="26" cy="-8" rx="12" ry="7" fill="#b45309" stroke="#1f1b4d" stroke-width="3" />
+                            <rect x="-22" y="20" width="44" height="34" rx="12" fill="#16a34a" stroke="#1f1b4d" stroke-width="3" />
+                            <circle r="27" fill="#b45309" stroke="#1f1b4d" stroke-width="3" />
+                            <circle cx="-10" cy="-5" r="3.5" fill="#1f1b4d" />
+                            <circle cx="10" cy="-5" r="3.5" fill="#1f1b4d" />
+                            <ellipse cy="10" rx="15" ry="11" fill="#fde68a" />
+                            <circle cy="6" r="7" fill="#ef4444" stroke="#1f1b4d" stroke-width="2" />
+                        </g>
+                    </g>
+
+                    <!-- santa -->
+                    <g class="friend" role="button" tabindex="0" aria-label="Read Santa's note"
+                       @onclick="() => Select(Friends[1])" @onkeydown="e => OnKey(e, Friends[1])">
+                        <g transform="translate(290 90)" stroke="#1f1b4d" stroke-width="3" stroke-linejoin="round">
+                            <path d="M-30 40L-46 16M30 40l16 28" stroke-width="18" stroke-linecap="round" />
+                            <path d="M-30 40L-46 16M30 40l16 28" stroke="#ef4444" stroke-width="12" stroke-linecap="round" />
+                            <circle cx="-46" cy="14" r="8" fill="#fff" />
+                            <circle cx="46" cy="68" r="8" fill="#fff" />
+                            <rect x="-30" y="28" width="60" height="70" rx="18" fill="#ef4444" />
+                            <rect x="-30" y="59" width="60" height="12" fill="#1f1b4d" />
+                            <rect x="-9" y="57" width="18" height="16" fill="#fcd34d" />
+                            <circle r="25" fill="#fed7aa" />
+                            <path d="M-26 6q-2 34 26 38q28-4 26-38q-13 14-26 6q-13 8-26-6z" fill="#fff" />
+                            <circle cx="-9" cy="-4" r="2" fill="#1f1b4d" />
+                            <circle cx="9" cy="-4" r="2" fill="#1f1b4d" />
+                            <circle cy="4" r="5" fill="#fb7185" />
+                            <path d="M-26-20Q-18-55 8-50q24 4 26 30z" fill="#ef4444" />
+                            <rect x="-31" y="-24" width="62" height="12" rx="6" fill="#fff" />
+                            <circle cx="35" cy="-33" r="9" fill="#fff" />
+                        </g>
+                    </g>
+
+                    <!-- planet -->
+                    <clipPath id="globe"><circle cx="290" cy="340" r="181" /></clipPath>
+                    <g clip-path="url(#globe)">
+                        <rect x="100" y="150" width="380" height="380" fill="#fff" />
+                        <path d="M100 312Q180 350 262 345C320 340 345 300 390 307S450 318 480 310V530H100z" fill="#bae6fd" />
+                        <path d="M100 328Q180 366 262 361C320 356 345 316 390 323S450 334 480 326V530H100z" fill="#854d27" stroke="#1f1b4d" stroke-width="3" />
+                        <ellipse cx="195" cy="389" rx="17" ry="10" fill="#6b3a1c" />
+                        <ellipse cx="233" cy="404" rx="8" ry="8" fill="#6b3a1c" />
+                        <ellipse cx="375" cy="378" rx="16" ry="9" fill="#6b3a1c" />
+                        <path d="M100 424Q200 432 330 449T480 437V530H100z" fill="#0284c7" stroke="#1f1b4d" stroke-width="3" />
+                        <path d="M100 436Q200 438 330 450T480 445V475Q380 490 290 477T100 462z" fill="#7dd3fc" stroke="#1f1b4d" stroke-width="3" />
+                    </g>
+                    <circle cx="290" cy="340" r="181" fill="none" stroke="#1f1b4d" stroke-width="5" />
+                    <ellipse cx="298" cy="266" rx="100" ry="33" fill="#f0f9ff" stroke="#1f1b4d" stroke-width="4" />
+                    <g fill="#bae6fd" stroke="#1f1b4d" stroke-width="3">
+                        <circle cx="267" cy="269" r="8" />
+                        <circle cx="292" cy="280" r="6" />
+                        <circle cx="324" cy="266" r="7" />
+                    </g>
+                </svg>
+            }
+        </div>
+    </section>
+</main>
+
+@code {
+    // To use your own artwork, put it in wwwroot/images and set e.g. "images/planet.png".
+    private static readonly string PlanetImage = "";
+
+    private record Friend(string Key, string Icon, string Name, string Note);
+    private record Flake(int X, int Y, int Size, int Delay);
+
+    private static readonly Friend[] Friends =
+    {
+        new("ginger", "🍪", "Gingerbread", "Life is sweet when you share it. Send someone a warm little hello!"),
+        new("santa", "🎅", "Chibi Santa", "Ho ho ho! My list says someone special is waiting for your letter."),
+        new("deer", "🦌", "Wreath Reindeer", "I can fly your postcard anywhere. Just add a smiling face!")
+    };
+
+    // Fixed seed so the snow doesn't jump between prerender and interactive render.
+    private static readonly Flake[] Flakes = CreateFlakes();
+
+    private Friend? selected;
+
+    private static Flake[] CreateFlakes()
+    {
+        var r = new Random(25);
+        return Enumerable.Range(0, 36)
+            .Select(_ => new Flake(r.Next(100), r.Next(100), r.Next(4, 12), r.Next(12)))
+            .ToArray();
+    }
+
+    private void Select(Friend friend) => selected = friend;
+
+    private void OnKey(KeyboardEventArgs e, Friend friend)
+    {
+        if (e.Key is "Enter" or " ") Select(friend);
+    }
+}
