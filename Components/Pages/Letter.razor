@@ -24,6 +24,17 @@
     }
     else
     {
+        <nav class="topnav">
+            @if (preview)
+            {
+                <button type="button" class="back" @onclick="() => preview = false">← Back to sharing</button>
+            }
+            else
+            {
+                <a class="back" href="studio">← Edit this letter</a>
+            }
+        </nav>
+
         <header>
             <h1>@(preview ? "A letter for you" : "Your letter is ready.")</h1>
             <p>@(preview ? "Someone sent you a little Christmas magic." : "A cozy little note, ready to be shared.")</p>
@@ -60,14 +71,9 @@
                 <p class="note">Link saving isn't switched on yet, so this link won't open for other people until storage is connected.</p>
                 <div class="links">
                     <button type="button" class="linklike" @onclick="() => preview = true">👁 Preview as recipient</button>
-                    <a href="studio">← Edit letter</a>
                     <button type="button" class="linklike" onclick="window.print()">🖨 Print / Save as PDF</button>
                 </div>
             </section>
-        }
-        else
-        {
-            <div class="links"><button type="button" class="linklike" @onclick="() => preview = false">← Back to sharing</button></div>
         }
     }
 </main>

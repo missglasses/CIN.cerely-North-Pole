@@ -6,53 +6,107 @@
 
 <PageTitle>Photo Studio | CIN.cerely</PageTitle>
 
+<HeadContent>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+</HeadContent>
+
 <main class="studio">
-    <header>
-        <a href="">← Winter Planet</a>
+    <header class="top">
+        <a href="" class="back">← Back</a>
         <h1>Photo Studio</h1>
+        <p>Turn a special photo into a magical letter.</p>
     </header>
 
-        <div class="layout">
-            <section class="panel">
-                <h2>1. Pick a character</h2>
-                <div class="picker">
-                    @foreach (var c in Characters)
+    <div class="layout">
+        <section class="panel">
+            <div class="heading">
+                <span class="num">1</span>
+                <div>
+                    <h2>Make it yours</h2>
+                    <p>Choose a character, then add your photo.</p>
+                </div>
+            </div>
+
+            <div class="picker">
+                @foreach (var c in Characters)
+                {
+                    <button type="button" class="@(c == selected ? "on" : "")" aria-label="@c.Name" aria-pressed="@(c == selected)" @onclick="() => selected = c">
+                        <img src="images/characters/@c.File" alt="" />
+                    </button>
+                }
+            </div>
+
+            <div class="work">
+                <div class="photo-col">
+                    <h3>Your photo</h3>
+                    <label class="photo-box @(photo is null ? "empty" : "")">
+                        @if (photo is null)
+                        {
+                            <span>📷<br />Add a photo</span>
+                        }
+                        else
+                        {
+                            <img src="@photo" alt="Your photo" />
+                        }
+                        <InputFile OnChange="LoadPhoto" accept="image/png,image/jpeg" />
+                    </label>
+                    <label class="ghost">🖼 @(photo is null ? "Choose photo" : "Change photo")<InputFile OnChange="LoadPhoto" accept="image/png,image/jpeg" /></label>
+                    @if (error is not null)
                     {
-                        <button type="button" class="@(c == selected ? "on" : "")" @onclick="() => selected = c">
-                            <img src="images/characters/@c.File" alt="@c.Name" />
-                        </button>
+                        <p class="error">@error</p>
                     }
+
+                    @if (photo is not null)
+                    {
+                        <div class="adjust">
+                            <label>Zoom <input type="range" min="100" max="300" @bind="zoom" @bind:event="oninput" /></label>
+                            <label>Left / right <input type="range" min="-100" max="100" @bind="moveX" @bind:event="oninput" /></label>
+                            <label>Up / down <input type="range" min="-100" max="100" @bind="moveY" @bind:event="oninput" /></label>
+                        </div>
+                    }
+                    <p class="bubble">Same you,<br />a little more magical! 💛</p>
                 </div>
 
-                <h2>2. Upload their photo</h2>
-                <InputFile OnChange="LoadPhoto" accept="image/png,image/jpeg" />
-                @if (error is not null)
-                {
-                    <p class="error">@error</p>
-                }
+                <div class="big">
+                    <span class="sp s1">✦</span><span class="sp s2">✦</span>
+                    @Figure
+                </div>
+            </div>
 
-                @if (photo is not null)
-                {
-                    <h2>3. Fit the face</h2>
-                    <label>Zoom <input type="range" min="100" max="300" @bind="zoom" @bind:event="oninput" /></label>
-                    <label>Left / right <input type="range" min="-100" max="100" @bind="moveX" @bind:event="oninput" /></label>
-                    <label>Up / down <input type="range" min="-100" max="100" @bind="moveY" @bind:event="oninput" /></label>
-                }
+            <ul class="perks">
+                <li><b>✦</b> Your photo<br />brings them to life</li>
+                <li><b>💛</b> A personal letter<br />for someone special</li>
+                <li><b>🎄</b> A little more<br />winter magic</li>
+            </ul>
+        </section>
 
-                <h2>4. Write your message</h2>
-                <input type="text" placeholder="To: name" maxlength="40" @bind="to" />
-                <textarea rows="5" placeholder="Your message" maxlength="300" @bind="message"></textarea>
-                <input type="text" placeholder="From: name" maxlength="40" @bind="from" />
+        <section class="card">
+            <div class="stamp" aria-hidden="true">
+                <div class="stamp-in">@Figure</div>
+            </div>
+            <div class="card-head">
+                <span class="sprig">🌿</span>
+                <h2>A Special Letter</h2>
+                <small>KIND WORDS TRAVEL FAR</small>
+                <i></i>
+            </div>
 
-                <button type="button" class="primary" disabled="@(photo is null)" @onclick="CreateLetter">
-                    Create Letter →
-                </button>
-            </section>
+            <label for="to">To</label>
+            <input id="to" type="text" placeholder="Recipient's name" maxlength="40" @bind="to" @bind:event="oninput" />
 
-            <section class="preview">
-                @Figure
-            </section>
-        </div>
+            <label for="msg">Your message</label>
+            <div class="area">
+                <textarea id="msg" rows="6" placeholder="Write your message here..." maxlength="500" @bind="message" @bind:event="oninput"></textarea>
+                <span class="count">@message.Length/500</span>
+            </div>
+
+            <label for="from">From</label>
+            <input id="from" type="text" placeholder="Your name" maxlength="40" @bind="from" @bind:event="oninput" />
+
+            <button type="button" class="go" disabled="@(photo is null)" @onclick="CreateLetter">Create Letter →</button>
+            <p class="kind">@(photo is null ? "Add a photo to continue" : "Spread a little more kindness")</p>
+        </section>
+    </div>
 </main>
 
 @code {
@@ -72,21 +126,18 @@
     private int zoom = 100, moveX, moveY;
     private string to = "", message = "", from = "";
 
-    private void CreateLetter()
+    protected override void OnInitialized()
     {
-        State.CharacterFile = selected.File;
-        State.CharacterName = selected.Name;
-        State.FaceX = selected.X;
-        State.FaceY = selected.Y;
-        State.FaceSize = selected.Size;
-        State.Photo = photo;
-        State.Zoom = zoom;
-        State.MoveX = moveX;
-        State.MoveY = moveY;
-        State.To = to;
-        State.Message = message;
-        State.From = from;
-        Nav.NavigateTo("letter");
+        // Coming back from the letter page ("Edit this letter"): restore what was entered.
+        if (string.IsNullOrEmpty(State.CharacterFile)) return;
+        selected = Characters.FirstOrDefault(c => c.File == State.CharacterFile) ?? selected;
+        photo = State.Photo;
+        zoom = State.Zoom;
+        moveX = State.MoveX;
+        moveY = State.MoveY;
+        to = State.To;
+        message = State.Message;
+        from = State.From;
     }
 
     private async Task LoadPhoto(InputFileChangeEventArgs e)
@@ -108,12 +159,29 @@
         }
     }
 
+    private void CreateLetter()
+    {
+        State.CharacterFile = selected.File;
+        State.CharacterName = selected.Name;
+        State.FaceX = selected.X;
+        State.FaceY = selected.Y;
+        State.FaceSize = selected.Size;
+        State.Photo = photo;
+        State.Zoom = zoom;
+        State.MoveX = moveX;
+        State.MoveY = moveY;
+        State.To = to;
+        State.Message = message;
+        State.From = from;
+        Nav.NavigateTo("letter");
+    }
+
     private RenderFragment Figure => @<div class="figure">
         <img class="art" src="images/characters/@selected.File" alt="@selected.Name" />
         <div class="face" style="@FormattableString.Invariant($"left:{selected.X}%;top:{selected.Y}%;width:{selected.Size}%")">
             @if (photo is not null)
             {
-                <img src="@photo" alt="Uploaded face" style="@FormattableString.Invariant($"transform:translate({moveX / 2.0}%,{moveY / 2.0}%) scale({zoom / 100.0})")" />
+                <img src="@photo" alt="" style="@FormattableString.Invariant($"transform:translate({moveX / 2.0}%,{moveY / 2.0}%) scale({zoom / 100.0})")" />
             }
         </div>
     </div>;

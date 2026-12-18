@@ -1,0 +1,14 @@
+.cal[b-u2k6qh1t1o] { min-height: 100vh; box-sizing: border-box; padding: 24px; background: #172a46; color: #fff; font-family: Nunito, "Segoe UI", sans-serif; }
+h1 small[b-u2k6qh1t1o] { font-size: 14px; color: #fda4af; font-weight: 600; }
+.pick[b-u2k6qh1t1o] { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.pick button[b-u2k6qh1t1o] { padding: 8px 14px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+.pick button.on[b-u2k6qh1t1o] { border-color: #fcd34d; background: #fff7e6; }
+.grid[b-u2k6qh1t1o] { display: flex; flex-wrap: wrap; gap: 32px; }
+.figure[b-u2k6qh1t1o] { position: relative; display: inline-block; background: #ffd398; }
+.art[b-u2k6qh1t1o] { display: block; max-height: 520px; max-width: 100%; }
+/* Pink ring with crosshair so you can see exactly where the photo will sit. */
+.face[b-u2k6qh1t1o] { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid #f43f5e; background: #f43f5e33; box-sizing: border-box; }
+.face[b-u2k6qh1t1o]::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: #f43f5e; font: 700 24px sans-serif; }
+.controls[b-u2k6qh1t1o] { flex: 1 1 320px; max-width: 460px; display: grid; gap: 14px; align-content: start; }
+.controls label[b-u2k6qh1t1o] { display: grid; gap: 4px; font-weight: 700; }
+pre[b-u2k6qh1t1o] { padding: 12px; background: #0f1d33; border-radius: 10px; overflow-x: auto; user-select: all; }

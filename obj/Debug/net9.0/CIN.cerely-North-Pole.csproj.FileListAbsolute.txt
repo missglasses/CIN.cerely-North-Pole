@@ -78,5 +78,6 @@ C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\ref\CIN.cerely-North-Pole.d
 C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
 C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\scopedcss\Components\Pages\Studio.razor.rz.scp.css
 C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\scopedcss\Components\Pages\Letter.razor.rz.scp.css
-C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\t58abgz7kv-y4dfd2hs7f.gz
-C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\o5sx7v98n5-y4dfd2hs7f.gz
+C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\scopedcss\Components\Pages\Calibrate.razor.rz.scp.css
+C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\t58abgz7kv-g87evxiwdw.gz
+C:\Users\User\CIN.cerely-North-Pole\obj\Debug\net9.0\compressed\o5sx7v98n5-g87evxiwdw.gz
