@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddScoped<CIN.cerely_North_Pole.Services.LetterState>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

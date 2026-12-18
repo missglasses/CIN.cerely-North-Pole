@@ -1,16 +1,17 @@
 @page "/studio"
 @rendermode InteractiveServer
+@using CIN.cerely_North_Pole.Services
+@inject LetterState State
+@inject NavigationManager Nav
 
 <PageTitle>Photo Studio | CIN.cerely</PageTitle>
 
 <main class="studio">
     <header>
         <a href="">← Winter Planet</a>
-        <h1>@(showLetter ? "Your letter" : "Photo Studio")</h1>
+        <h1>Photo Studio</h1>
     </header>
 
-    @if (!showLetter)
-    {
         <div class="layout">
             <section class="panel">
                 <h2>1. Pick a character</h2>
@@ -43,7 +44,7 @@
                 <textarea rows="5" placeholder="Your message" maxlength="300" @bind="message"></textarea>
                 <input type="text" placeholder="From: name" maxlength="40" @bind="from" />
 
-                <button type="button" class="primary" disabled="@(photo is null)" @onclick="() => showLetter = true">
+                <button type="button" class="primary" disabled="@(photo is null)" @onclick="CreateLetter">
                     Create Letter →
                 </button>
             </section>
@@ -52,22 +53,6 @@
                 @Figure
             </section>
         </div>
-    }
-    else
-    {
-        <div class="letter">
-            <div class="sheet">@Figure</div>
-            <div class="sheet words">
-                <p>Dear @(string.IsNullOrWhiteSpace(to) ? "friend" : to),</p>
-                <p class="body">@(string.IsNullOrWhiteSpace(message) ? "Merry Christmas!" : message)</p>
-                <p class="sign">CIN.cerely,<br />@from</p>
-            </div>
-        </div>
-        <div class="actions">
-            <button type="button" @onclick="() => showLetter = false">← Edit</button>
-            <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
-        </div>
-    }
 </main>
 
 @code {
@@ -86,7 +71,23 @@
     private string? photo, error;
     private int zoom = 100, moveX, moveY;
     private string to = "", message = "", from = "";
-    private bool showLetter;
+
+    private void CreateLetter()
+    {
+        State.CharacterFile = selected.File;
+        State.CharacterName = selected.Name;
+        State.FaceX = selected.X;
+        State.FaceY = selected.Y;
+        State.FaceSize = selected.Size;
+        State.Photo = photo;
+        State.Zoom = zoom;
+        State.MoveX = moveX;
+        State.MoveY = moveY;
+        State.To = to;
+        State.Message = message;
+        State.From = from;
+        Nav.NavigateTo("letter");
+    }
 
     private async Task LoadPhoto(InputFileChangeEventArgs e)
     {

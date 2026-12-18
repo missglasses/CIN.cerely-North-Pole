@@ -1,0 +1,84 @@
+@page "/letter"
+@rendermode InteractiveServer
+@using CIN.cerely_North_Pole.Services
+@inject LetterState State
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<PageTitle>Your letter | CIN.cerely</PageTitle>
+
+<main class="letter-page">
+    <div class="snow" aria-hidden="true">
+        @for (var i = 0; i < 30; i++)
+        {
+            <span style="left:@(i * 37 % 100)%; top:@(i * 53 % 100)%; animation-delay:-@(i % 12)s"></span>
+        }
+    </div>
+
+    @if (string.IsNullOrEmpty(State.CharacterFile))
+    {
+        <div class="empty">
+            <h1>No letter yet</h1>
+            <a class="btn" href="studio">Make one in the Photo Studio →</a>
+        </div>
+    }
+    else
+    {
+        <header>
+            <h1>@(preview ? "A letter for you" : "Your letter is ready.")</h1>
+            <p>@(preview ? "Someone sent you a little Christmas magic." : "A cozy little note, ready to be shared.")</p>
+        </header>
+
+        <section class="stage">
+            <div class="friend">
+                <img class="art" src="images/characters/@State.CharacterFile" alt="@State.CharacterName" />
+                <div class="face" style="@FormattableString.Invariant($"left:{State.FaceX}%;top:{State.FaceY}%;width:{State.FaceSize}%")">
+                    @if (State.Photo is not null)
+                    {
+                        <img src="@State.Photo" alt="Recipient" style="@FormattableString.Invariant($"transform:translate({State.MoveX / 2.0}%,{State.MoveY / 2.0}%) scale({State.Zoom / 100.0})")" />
+                    }
+                </div>
+            </div>
+
+            <article class="card">
+                <div class="star">✦</div>
+                <p>Dear @(string.IsNullOrWhiteSpace(State.To) ? "friend" : State.To),</p>
+                <p class="body">@(string.IsNullOrWhiteSpace(State.Message) ? "Merry Christmas! Wishing you a season full of warmth, cookies and small wonders." : State.Message)</p>
+                <p>With warm wishes,<br />@(string.IsNullOrWhiteSpace(State.From) ? "A friend from the North Pole" : State.From)</p>
+                <div class="stamp">🎄<small>CIN.cerely</small></div>
+            </article>
+        </section>
+
+        @if (!preview)
+        {
+            <section class="share">
+                <span class="label">SHARE YOUR LETTER</span>
+                <div class="share-row">
+                    <input readonly value="@link" aria-label="Letter link" />
+                    <button type="button" class="btn" @onclick="Copy">@(copied ? "✓ Copied" : "📋 Copy link")</button>
+                </div>
+                <p class="note">Link saving isn't switched on yet, so this link won't open for other people until storage is connected.</p>
+                <div class="links">
+                    <button type="button" class="linklike" @onclick="() => preview = true">👁 Preview as recipient</button>
+                    <a href="studio">← Edit letter</a>
+                    <button type="button" class="linklike" onclick="window.print()">🖨 Print / Save as PDF</button>
+                </div>
+            </section>
+        }
+        else
+        {
+            <div class="links"><button type="button" class="linklike" @onclick="() => preview = false">← Back to sharing</button></div>
+        }
+    }
+</main>
+
+@code {
+    private bool preview, copied;
+    private string link => $"{Nav.BaseUri}l/{State.Id}";
+
+    private async Task Copy()
+    {
+        await JS.InvokeVoidAsync("navigator.clipboard.writeText", link);
+        copied = true;
+    }
+}
